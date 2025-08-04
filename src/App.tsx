@@ -1,24 +1,24 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import Layout from './components/Layout';
+import SubscriptionForm from './components/SubscriptionForm';
+import PublishMessageForm from './components/PublishMessageForm';
+import NotificationToast from './components/NotificationToast';
+import { useNotification } from './hooks/useNotification';
 
 function App() {
+  const { notifications, removeNotification, showSuccess, showError } = useNotification();
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Layout>
+        <SubscriptionForm onSuccess={showSuccess} onError={showError} />
+        <PublishMessageForm onSuccess={showSuccess} onError={showError} />
+      </Layout>
+      <NotificationToast 
+        notifications={notifications} 
+        onRemove={removeNotification} 
+      />
     </div>
   );
 }
